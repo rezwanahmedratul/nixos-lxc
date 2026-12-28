@@ -1,7 +1,18 @@
 {
-  # Mode Selection (Choose ONE mode; both cannot be true)
+  # Mode Selection (Choose at most ONE mode; leave all false for base mode with user ratul)
   jenkins = false; # Jenkins Agent (includes Docker, removes ratul, adds jenkins user)
   docker = false; # Standalone Docker (Docker & Compose with user ratul)
+  development = false; # Development (dev CLI packages + Docker & Compose with user ratul)
+
+  # T3 Code Headless Server & CLI (requires jenkins = false)
+  t3 = false;
+  t3Config = {
+    channel = "stable"; # "stable" or "nightly"
+    host = "127.0.0.1";
+    port = 3773;
+    openFirewall = false;
+    tailscaleServe = false;
+  };
 
   # System Hostname
   hostName = "nixos-development";

@@ -6,12 +6,22 @@
   ...
 }:
 
+let
+  enabledModes =
+    (lib.optional (vars.jenkins or false) "jenkins")
+    ++ (lib.optional (vars.docker or false) "docker")
+    ++ (lib.optional (vars.development or false) "development");
+in
 {
-  # Validation: jenkins and docker cannot both be true
+  # Validation: mode selection and T3 Code compatibility
   assertions = [
     {
-      assertion = !(vars.jenkins && vars.docker);
-      message = "Conflict in variables.nix: 'jenkins' and 'docker' cannot both be true! Select 'jenkins = true' (Jenkins Agent with Docker & user jenkins), 'docker = true' (Docker with user ratul), or leave both false (Bare Metal with user ratul).";
+      assertion = builtins.length enabledModes <= 1;
+      message = "Conflict in variables.nix: only one of 'jenkins', 'docker', or 'development' can be true! Enabled: ${builtins.concatStringsSep ", " enabledModes}.";
+    }
+    {
+      assertion = !(vars.t3 or false) || !(vars.jenkins or false);
+      message = "Conflict in variables.nix: 't3 = true' cannot be used when 'jenkins = true' because the primary user is omitted in Jenkins mode.";
     }
     {
       assertion = !(vars.pangolin or false) || (
@@ -28,7 +38,9 @@
     ./packages.nix
     ./lxc.nix
   ]
-  ++ lib.optional vars.jenkins ./jenkins.nix
-  ++ lib.optional vars.docker ./docker.nix
+  ++ lib.optional (vars.jenkins or false) ./jenkins.nix
+  ++ lib.optional ((vars.docker or false) || (vars.development or false)) ./docker.nix
+  ++ lib.optional (vars.development or false) ./development.nix
+  ++ lib.optional ((vars.t3 or false) && !(vars.jenkins or false)) ./t3code.nix
   ++ lib.optional (vars.pangolin or false) ./pangolin.nix;
 }

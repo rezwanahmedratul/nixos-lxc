@@ -36,7 +36,7 @@
       extraGroups = [
         "wheel"
         "networkmanager"
-      ] ++ lib.optional vars.docker "docker";
+      ] ++ lib.optional ((vars.docker or false) || (vars.development or false)) "docker";
       shell = pkgs.zsh;
       initialHashedPassword = "";
       openssh.authorizedKeys.keys = vars.authorizedKeys or [
