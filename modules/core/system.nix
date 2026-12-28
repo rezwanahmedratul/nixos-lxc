@@ -2,11 +2,17 @@
   config,
   pkgs,
   lib,
+  self ? null,
   vars ? import ../../variables.nix,
   hostName ? vars.hostName or "nixos-lxc",
+  username ? vars.username or "ratul",
   ...
 }:
 
+let
+  targetUser = if (vars.jenkins or false) then "jenkins" else username;
+  targetDir = "/home/${targetUser}/nixos-lxc";
+in
 {
   # Hostname & Networking
   networking.hostName = hostName;
@@ -79,6 +85,27 @@
       "flakes"
     ];
     auto-optimise-store = true;
+  };
+
+  # Seed this flake configuration into the user's home directory on first boot
+  # (only if missing, so subsequent edits inside the container are preserved).
+  systemd.services.seed-nixos-config = lib.mkIf (self != null) {
+    description = "Seed NixOS LXC flake configuration into ${targetDir}";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "local-fs.target" ];
+    unitConfig = {
+      ConditionPathExists = "!${targetDir}";
+    };
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      mkdir -p /home/${targetUser}
+      cp -r --no-preserve=mode,ownership ${self} ${targetDir}
+      chmod -R u+w ${targetDir}
+      chown -R ${targetUser}:users ${targetDir}
+    '';
   };
 
   nixpkgs.config.allowUnfree = true;
