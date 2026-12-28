@@ -32,6 +32,9 @@ in
   # Allow user-level systemd services (e.g. `t3 up`) to persist after logout and start at boot
   users.users.${username}.linger = true;
 
+  # Allow prebuilt Linux binaries downloaded by `t3 up` (pinned runtime / T3 Connect relay) to run on NixOS
+  programs.nix-ld.enable = true;
+
   # Declarative headless T3 Code server running as the primary user
   services.t3code = {
     enable = true;
