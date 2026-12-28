@@ -29,6 +29,9 @@ in
     t3Package
   ];
 
+  # Allow user-level systemd services (e.g. `t3 up`) to persist after logout and start at boot
+  users.users.${username}.linger = true;
+
   # Declarative headless T3 Code server running as the primary user
   services.t3code = {
     enable = true;
