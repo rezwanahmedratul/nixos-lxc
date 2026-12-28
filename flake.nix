@@ -34,7 +34,7 @@
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit self inputs vars username hostName;
+            inherit self inputs vars username hostName isProxmox;
           };
           modules = [
             # Base container virtualization module from nixpkgs

@@ -30,7 +30,7 @@
 
   # SSH Authorized Keys for user 'ratul' and root
   authorizedKeys = [
-    ""
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP/UvJKa2m4BCOVWm73D4RS2xh2jv573mPiLIr38tZ74 rezwanahmedratul007@gmail.com"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEqE6+H7/m6tsCtT9YGWr1S7BY5ztS82YcubMMNXLy3P docker-server"  
   ];
 

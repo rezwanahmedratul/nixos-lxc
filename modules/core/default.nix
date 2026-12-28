@@ -36,6 +36,7 @@ in
     ./system.nix
     ./user.nix
     ./packages.nix
+    ./nixcli.nix
     ./lxc.nix
   ]
   ++ lib.optional (vars.jenkins or false) ./jenkins.nix
