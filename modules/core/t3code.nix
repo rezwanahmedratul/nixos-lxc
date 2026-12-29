@@ -73,6 +73,14 @@ in
           dnsutils
           wget
           nodejs
+          unzip
+          tree
+          yq-go
+          psmisc
+          openssl
+          gnupatch
+          gnumake
+          direnv
         ]
       );
   };
