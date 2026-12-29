@@ -17,5 +17,18 @@
     dnsutils
     wget
     nodejs
+    unzip
+    tree
+    yq-go
+    psmisc
+    openssl
+    gnupatch
+    gnumake
   ];
+
+  # Automatically load per-project nix devShells via .envrc
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
 }
