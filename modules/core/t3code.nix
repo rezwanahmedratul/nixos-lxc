@@ -72,6 +72,7 @@ in
           iproute2
           dnsutils
           wget
+          nodejs
         ]
       );
   };
